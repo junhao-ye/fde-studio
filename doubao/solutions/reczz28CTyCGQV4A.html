@@ -6,6 +6,8 @@
   <title>单品用户洞察-用户之声 · 豆包工作解决方案｜FDE工作坊</title>
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/opencc/full.js"></script>
+  <script src="../../assets/language.js"></script>
   <link rel="stylesheet" href="../../assets/official-content.css">
   <link rel="stylesheet" href="../assets/doubao-extra.css">
 </head>
@@ -142,7 +144,7 @@
           const code=box.querySelector('.scene-prompt-text, pre, code')||box;
           const text=(code.innerText||'').trim();
           navigator.clipboard?.writeText(text).then(()=>{
-            const orig=copyBtn.textContent;copyBtn.textContent='已复制 ✓';setTimeout(()=>copyBtn.textContent=orig,1500);
+            const orig=fdeQuery(copyBtn.textContent);copyBtn.textContent='已复制 ✓';setTimeout(()=>copyBtn.textContent=orig,1500);
           });
         }
       });

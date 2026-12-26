@@ -6,6 +6,8 @@
   <title>用WorkBuddy做业务平台｜FDE工作坊</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script src="../assets/language.js"></script>
   
 </head>
 <body id="top">
@@ -149,7 +151,7 @@
                     return;
                   }
                   outlineEl.innerHTML=secs.map(s=>`<a class="outline-link" href="#sec-${s.index}">${String(s.index).padStart(2,'0')} · ${esc(s.title)} <span style="opacity:.65">(${esc(s.startTs)})</span></a>`).join('');
-                  const q=query.trim().toLowerCase();
+                  const q=fdeQuery(query).trim().toLowerCase();
                   let shownParas=0,shownFigs=0;
                   const htmlParts=[];
                   for(const s of secs){

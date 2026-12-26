@@ -6,6 +6,8 @@
   <title>豆包工作×研发培训 · 豆包工作｜FDE工作坊</title>
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/opencc/full.js"></script>
+  <script src="../../assets/language.js"></script>
   <link rel="stylesheet" href="../assets/doubao-extra.css">
 </head>
 <body id="top">
@@ -381,7 +383,7 @@
       }
 
       function highlightBody(htmlStr, query){
-        const q=query.trim();
+        const q=fdeQuery(query).trim();
         if(!q) return {html:htmlStr, hits:0};
         const tmp=document.createElement('div');
         tmp.innerHTML=htmlStr;

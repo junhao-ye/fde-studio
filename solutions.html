@@ -6,6 +6,8 @@
   <title>三平台解决方案库 (836)｜FDE工作坊</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/opencc/full.js"></script>
+  <script src="assets/language.js"></script>
   <style>
     .platform-switch {
       display: grid;
@@ -253,7 +255,7 @@
         renderDimTabs();
         renderChips();
         const d=allData[state.platform];
-        const q=state.q.trim().toLowerCase();
+        const q=fdeQuery(state.q).trim().toLowerCase();
         const rows=d.items.filter(x=>{
           if(state.cat && !x.tags.some(t=>t.id===state.cat)) return false;
           if(!state.cat && state.dim!=='all' && !x.tags.some(t=>t.type===state.dim)) return false;

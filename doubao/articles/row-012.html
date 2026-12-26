@@ -6,6 +6,8 @@
   <title>快速开启一个豆包工作任务 · 豆包工作｜FDE工作坊</title>
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/opencc/full.js"></script>
+  <script src="../../assets/language.js"></script>
   <link rel="stylesheet" href="../../assets/official-content.css">
   <link rel="stylesheet" href="../assets/doubao-extra.css">
 </head>
@@ -182,7 +184,7 @@
           const code=box.querySelector('code, pre, .prompt-text, textarea')||box;
           const text=(code.innerText||'').replace(/复制$/,'').trim();
           navigator.clipboard?.writeText(text).then(()=>{
-            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+            const orig=fdeQuery(copyBtn.textContent);copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
           });
         }
       });

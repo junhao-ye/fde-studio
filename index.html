@@ -7,6 +7,8 @@
   <meta name="description" content="从真实业务任务出发，学习 WorkBuddy、豆包工作和千问办公，查找企业 AI 解决方案并练习 FDE 考题。">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/opencc/full.js"></script>
+  <script src="assets/language.js"></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -166,7 +168,7 @@
       ).join('');
 
       function renderResources(){
-        const q=normal(courseState.query);
+        const q=normal(fdeQuery(courseState.query));
         const rows=data.resources.filter(x=>{
           if(courseState.kind==='workbuddy'&&x.platform!=='workbuddy') return false;
           if(courseState.kind==='doubao'&&x.platform!=='doubao') return false;
@@ -207,7 +209,7 @@
       function renderSolutions(){
         const map={hub:data.hubs,industry:data.industries,role:data.roles,dbstage:data.dbStages};
         const list=map[solutionState.kind]||data.hubs;
-        const q=normal(solutionState.query);
+        const q=normal(fdeQuery(solutionState.query));
         const rows=list.filter(x=>!q||normal(x.title+' '+(x.examples||[]).join(' ')).includes(q));
         document.getElementById('solution-count').textContent=`显示 ${rows.length} 项 / 共 ${list.length} 项`;
         document.getElementById('solution-grid').innerHTML=rows.length?rows.map(x=>`
