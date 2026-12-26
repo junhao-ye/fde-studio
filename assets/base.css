@@ -1,0 +1,87 @@
+/* Hallmark · FDE工作坊 · shared controls and navigation */
+*, *::before, *::after { box-sizing: border-box }
+html, body { overflow-x: clip }
+html { scroll-behavior: smooth }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.65 var(--workshop-font); -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit }
+button, summary, select, a { cursor: pointer; touch-action: manipulation }
+button:disabled { cursor: not-allowed; color: var(--muted); background: var(--soft) }
+a { text-decoration: none; color: inherit; text-underline-offset: 4px }
+:is(a, button):active { opacity: .8 }
+::selection { color: var(--navy); background: var(--cyan) }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+:is(section, .toolbar, a, button, input, summary, [tabindex]) { scroll-margin-top: var(--anchor) }
+h1, h2, h3, h4 { min-width: 0; overflow-wrap: break-word; text-wrap: balance }
+.container { width: var(--wrap); margin-inline: auto }
+.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+.site-header, .site-footer, .hero, .featured-copy, .studio-band {
+  --focus: var(--cyan); background: var(--navy); color: var(--white);
+}
+.site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--rule-dark) }
+.header-inner { min-height: calc(var(--header) - 1px); display: flex; align-items: center; gap: 24px }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; white-space: nowrap; min-height: 44px }
+.brand-mark { width: 36px; height: 40px; background: url("mark.svg") center / contain no-repeat }
+.nav, .header-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 32px) }
+.nav { margin-inline: auto }
+.nav a, .studio-link {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 400;
+  color: var(--frost); white-space: nowrap; position: relative;
+}
+.nav a:hover, .nav a.active, .studio-link:hover, .footer-inner a:hover { color: var(--cyan) }
+.nav .active::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor }
+.studio-link { gap: 8px; color: var(--white) }
+.studio-link .icon { width: 16px; height: 16px; color: var(--cyan) }
+.header-cta, .hero .btn, .featured-cta, .studio-action {
+  display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+  min-height: 48px; padding: 8px 24px; border-radius: 8px; font-size: 16px; font-weight: 600;
+  border: 1px solid var(--stroke); color: var(--white); transition: transform .16s ease;
+}
+.header-cta { font-size: 14px; min-height: 44px; padding-inline: 16px; color: var(--blue); border-color: var(--line) }
+.site-header .header-cta { color: var(--cyan); border-color: var(--rule-dark); white-space: nowrap }
+.hero .btn-primary, .featured-cta, .site-header [aria-current="page"] { background: var(--cyan); color: var(--navy); border-color: var(--cyan) }
+:is(.header-cta, .hero .btn, .featured-cta, .studio-action):hover {
+  background: var(--bright); color: var(--navy); border-color: var(--bright); transform: translateY(-2px);
+}
+.site-footer { padding-block: 32px }
+.footer-inner { display: grid; gap: 12px; font-size: 14px; color: var(--frost) }
+.footer-links, .source-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px }
+.footer-inner a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white) }
+.source-label a { text-decoration: underline }
+@media (max-width: 1060px) {
+  .header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 }
+  .header-links { justify-content: end; gap: 16px }
+  .nav { grid-column: 1 / -1; grid-row: 2; width: 100%; gap: 20px; justify-content: space-between; overflow: auto; scrollbar-width: thin }
+  .nav a:focus-visible { outline-offset: -3px }
+  .site-header .header-cta { padding-inline: 12px }
+}
+@media (max-width: 600px) {
+  .brand { font-size: 17px; gap: 8px }
+  .brand-mark { width: 28px }
+  .nav a, .studio-link, .site-header .header-cta { font-size: 13px }
+  .studio-link { gap: 4px }
+  .nav, .header-links { gap: 12px }
+  .site-header .header-cta { padding-inline: 8px }
+}
+@media (max-width: 405px) {
+  .studio-link span { display: none }
+  .header-links { gap: 8px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important }
+}
+
+@media (max-width: 440px) {
+  .nav a span { display: none }
+  .nav { gap: 8px }
+}
+@media (max-width: 355px) {
+  .nav a { font-size: 12px }
+  .brand { gap: 4px; font-size: 16px }
+  .brand-mark { width: 24px }
+  .header-links { gap: 4px }
+}
+
+.btn:not(.hero .btn) { display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: 600; min-height: 44px }
