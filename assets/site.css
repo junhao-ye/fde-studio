@@ -564,8 +564,15 @@ body .matrix-table:has(th:nth-child(4):last-child) td:first-child a { font-size:
 body .matrix-table:has(th:nth-child(4):last-child) td:first-child div { font-size: 15px !important; line-height: 1.9; margin-top: 12px !important }
 body .matrix-table:has(th:nth-child(4):last-child) td:last-child { grid-area: 1 / 2; align-self: start }
 body .matrix-table:has(th:nth-child(4):last-child) td:nth-child(2) { background: var(--tint); border-radius: 10px; padding: 12px 16px }
-body .matrix-table:has(th:nth-child(4):last-child) td:nth-child(2)::before { content: "适用人群"; font-weight: 650; margin-right: 16px; color: var(--ink) }
-body .matrix-table:has(th:nth-child(4):last-child) td:nth-child(3)::before { content: "核心能力模块"; display: block; margin: 0 0 8px; font-weight: 650; color: var(--ink) }
+html[lang="zh-TW"] .matrix-table {
+  --audience: "適用人群";
+  --modules: "核心能力模組";
+  --pain-points: "核心業務痛點";
+  --tasks: "高頻任務場景";
+  --skills: "推薦 WorkBuddy 能力";
+}
+body .matrix-table:has(th:nth-child(4):last-child) td:nth-child(2)::before { content: var(--audience, "适用人群"); font-weight: 650; margin-right: 16px; color: var(--ink) }
+body .matrix-table:has(th:nth-child(4):last-child) td:nth-child(3)::before { content: var(--modules, "核心能力模块"); display: block; margin: 0 0 8px; font-weight: 650; color: var(--ink) }
 body .matrix-table:has(th:nth-child(4):last-child) .mini-tag {
   display: block; white-space: normal; padding: 12px 0; margin: 0;
   background: transparent; border-radius: 0; border-top: 1px solid var(--soft);
@@ -596,10 +603,10 @@ body .section-title + p + .matrix-table td:first-child { background: var(--paper
   body .section-title + p + .matrix-table td:not(:first-child)::before {
     display: block; font-weight: 650; margin-bottom: 4px; color: var(--ink);
   }
-  body .section-title + p + .matrix-table td:nth-child(2)::before { content: '核心业务痛点' }
+  body .section-title + p + .matrix-table td:nth-child(2)::before { content: var(--pain-points, '核心业务痛点') }
   body .section-title + p + .matrix-table td:nth-child(3)::before { content: '典型交付物' }
-  body .matrix-table + h2 + p + .matrix-table ~ h2 + p + .matrix-table td:nth-child(2)::before { content: '高频任务场景' }
-  body .matrix-table + h2 + p + .matrix-table ~ h2 + p + .matrix-table td:nth-child(3)::before { content: '推荐 WorkBuddy 能力' }
+  body .matrix-table + h2 + p + .matrix-table ~ h2 + p + .matrix-table td:nth-child(2)::before { content: var(--tasks, '高频任务场景') }
+  body .matrix-table + h2 + p + .matrix-table ~ h2 + p + .matrix-table td:nth-child(3)::before { content: var(--skills, '推荐 WorkBuddy 能力') }
 }
 
 /* Solution library: the dimension and category controls are independent. */

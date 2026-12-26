@@ -6,6 +6,8 @@
   <title>千问办公专区｜使用指南、真实案例与行业应用｜FDE工作坊</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script src="../assets/language.js"></script>
   <link rel="stylesheet" href="../doubao/assets/doubao-extra.css">
   <style>
     .pill-qw { background: var(--line) !important; color: var(--body) !important; font-weight: 650 !important; padding: 3px 9px !important; }
@@ -197,7 +199,7 @@
       // 2. Guides filterable grid
       const gState = { group: '全部', q: '' };
       function renderGuides() {
-        const q = norm(gState.q);
+        const q = norm(fdeQuery(gState.q));
         const rows = DATA.guides.filter(g => {
           if (gState.group !== '全部' && g.group !== gState.group) return false;
           return !q || norm(g.search).includes(q);
@@ -244,7 +246,7 @@
       function renderCases() {
         const scoped = getScopedCases();
         renderCaseChips(scoped);
-        const q = norm(cState.q);
+        const q = norm(fdeQuery(cState.q));
         const rows = scoped.filter(c => {
           if (cState.cat && c.category !== cState.cat) return false;
           return !q || norm(c.search).includes(q);

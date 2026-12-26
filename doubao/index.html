@@ -6,6 +6,8 @@
   <title>豆包工作专区｜115 篇全量官方教程｜FDE工作坊</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script src="../assets/language.js"></script>
   <link rel="stylesheet" href="assets/doubao-extra.css">
 </head>
 <body id="top">
@@ -197,7 +199,7 @@
       }
 
       function renderResources(){
-        const q=normal(courseState.query);
+        const q=normal(fdeQuery(courseState.query));
         const rows=data.resources.filter(x=>{
           if(courseState.kind!=='all'&&x.kind!==courseState.kind) return false;
           if(courseState.stage!=='all'&&x.stageId!==courseState.stage) return false;
@@ -225,7 +227,7 @@
 
       function renderSolutions(){
         const list=solutionState.kind==='stage'?data.stages:data.modules;
-        const q=normal(solutionState.query);
+        const q=normal(fdeQuery(solutionState.query));
         const rows=list.filter(x=>!q||normal(x.title+' '+x.tier+' '+x.goal+' '+x.examples.join(' ')).includes(q));
         document.getElementById('solution-count').textContent=`显示 ${rows.length} 项 / 共 ${list.length} 项`;
         document.getElementById('solution-grid').innerHTML=rows.length?rows.map(x=>`

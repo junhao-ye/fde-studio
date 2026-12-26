@@ -6,6 +6,8 @@
   <title>WorkBuddy 入门第一课｜FDE工作坊</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/opencc/full.js"></script>
+  <script src="../assets/language.js"></script>
   <link rel="stylesheet" href="../assets/official-content.css">
 </head>
 <body id="top">
@@ -1633,9 +1635,9 @@
         if(copyBtn){
           const box=copyBtn.closest('.prompt-box, .code-box, pre, .scene-prompt-card')||copyBtn.parentElement;
           const code=box.querySelector('pre, code, .prompt-text, textarea')||box;
-          const text=(code.innerText||'').replace(/复制/g,'').trim();
+          const text=(code.contains(copyBtn)?code.firstChild.textContent:code.innerText).trim();
           navigator.clipboard?.writeText(text).then(()=>{
-            const orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
+            const orig=fdeQuery(copyBtn.textContent);copyBtn.textContent='已复制';setTimeout(()=>copyBtn.textContent=orig,1400);
           });
         }
       });

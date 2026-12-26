@@ -6,6 +6,8 @@
   <title>人事经理搭了一块会提前预警的试用期管理看板 · 千问办公解决方案｜FDE工作坊</title>
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/opencc/full.js"></script>
+  <script src="../../assets/language.js"></script>
   <link rel="stylesheet" href="../../assets/official-content.css">
   <link rel="stylesheet" href="../../doubao/assets/doubao-extra.css">
 </head>
@@ -154,7 +156,7 @@
           const txt=pre?pre.textContent:'';
           try{
             await navigator.clipboard.writeText(txt);
-            const old=btn.textContent;
+            const old=fdeQuery(btn.textContent);
             btn.textContent='已复制提示词 ✓';
             setTimeout(()=>{btn.textContent=old;},1800);
           }catch(err){

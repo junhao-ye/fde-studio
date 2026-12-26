@@ -6,6 +6,8 @@
   <title>WorkBuddy 专区｜课程、实践与解决方案｜FDE工作坊</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/opencc/full.js"></script>
+  <script src="assets/language.js"></script>
   
 </head>
 <body id="top">
@@ -181,10 +183,11 @@
         const courseState={kind:'all',query:''},solutionState={kind:'industry',query:''};
         document.getElementById('chapters').innerHTML=data.chapters.map((c,i)=>`<a class="chapter" href="courses/2128452387520569344.html#ch-${i+1}"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(c)}</span></a>`).join('');
         function renderResources(){
+          const q=normal(fdeQuery(courseState.query));
           const rows=data.resources.filter(x=>{
             if(courseState.kind==='course'||courseState.kind==='practice') { if(x.kind!==courseState.kind) return false; }
             else if(courseState.kind==='video'||courseState.kind==='article') { if(x.sourceType!==courseState.kind) return false; }
-            return normal(x.title+' '+x.summary+' '+x.length+' '+(x.tags||[]).join(' ')).includes(normal(courseState.query));
+            return normal(x.title+' '+x.summary+' '+x.length+' '+(x.tags||[]).join(' ')).includes(q);
           });
           document.getElementById('resource-count').textContent=`显示 ${rows.length} 条 / 共 ${data.resources.length} 条`;
           document.getElementById('resource-grid').innerHTML=rows.length?rows.map(x=>`
@@ -206,7 +209,8 @@
         }
         function renderSolutions(){
           const list=solutionState.kind==='industry'?data.industries:data.roles;
-          const rows=list.filter(x=>normal(x.title+' '+x.examples.join(' ')).includes(normal(solutionState.query)));
+          const q=normal(fdeQuery(solutionState.query));
+          const rows=list.filter(x=>normal(x.title+' '+x.examples.join(' ')).includes(q));
           document.getElementById('solution-count').textContent=`显示 ${rows.length} 类 / 共 ${list.length} 类`;
           document.getElementById('solution-grid').innerHTML=rows.length?rows.map(x=>`
             <a class="solution-card" href="${esc(x.url)}">

@@ -34,6 +34,15 @@ h1, h2, h3, h4 { min-width: 0; overflow-wrap: break-word; text-wrap: balance }
 .nav .active::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor }
 .studio-link { gap: 8px; color: var(--white) }
 .studio-link .icon { width: 16px; height: 16px; color: var(--cyan) }
+.language-switch {
+  min-width: 48px; min-height: 44px; padding: 0 8px;
+  border: 1px solid var(--rule-dark); border-radius: 8px;
+  background: var(--deep); color: var(--white); white-space: nowrap; font-size: 14px;
+}
+.language-switch:hover { color: var(--cyan); border-color: var(--cyan) }
+@media (min-width: 1061px) and (max-width: 1199px) {
+  .header-inner, .nav, .header-links { gap: 16px }
+}
 .header-cta, .hero .btn, .featured-cta, .studio-action {
   display: inline-flex; gap: 8px; align-items: center; justify-content: center;
   min-height: 48px; padding: 8px 24px; border-radius: 8px; font-size: 16px; font-weight: 600;
@@ -65,9 +74,14 @@ h1, h2, h3, h4 { min-width: 0; overflow-wrap: break-word; text-wrap: balance }
   .nav, .header-links { gap: 12px }
   .site-header .header-cta { padding-inline: 8px }
 }
-@media (max-width: 405px) {
+@media (max-width: 480px) {
   .studio-link span { display: none }
   .header-links { gap: 8px }
+  .language-switch { min-width: 44px; padding: 0 4px; font-size: 13px }
+}
+@media (max-width: 370px) {
+  .site-header .header-cta { padding-inline: 4px; font-size: 12px }
+  .header-links { gap: 4px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important }
