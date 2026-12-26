@@ -1,0 +1,42 @@
+/* Hallmark · FDE工作坊 · shared palette and type */
+:root {
+  --navy: #07152e;
+  --deep: #0b2146;
+  --ink: #102345;
+  --body: #2d4261;
+  --muted: #516580;
+  --line: #d6e2f2;
+  --paper: #f4f8ff;
+  --white: #fff;
+  --blue: #0958d6;
+  --soft: #eaf2ff;
+  --tint: #dbf7ff;
+  --cyan: #52e5ff;
+  --bright: #99f4ff;
+  --frost: #bed1ec;
+  --rule-dark: #a7ceff38;
+  --shade: #0b255512;
+  --grid: #87bcff0d;
+  --glow: #103b7c;
+  --stroke: #7286a0;
+  --focus: #0057cb;
+  --scrim: #07152eef;
+  --shadow: 0 8px 24px #0b255512;
+  --workshop-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: Consolas, "Liberation Mono", monospace;
+  --header: 76px;
+  --gap: clamp(20px, 5.5vw, 88px);
+  --wrap: min(1216px, calc(100% - var(--gap) * 2));
+  --anchor: calc(var(--header) + 16px);
+  --steps: url("modules.webp");
+  --inside: var(--steps);
+  --forest: var(--ink);
+  --forest2: var(--deep);
+  --teal: var(--blue);
+  --lime: var(--cyan);
+  --peach: var(--cyan);
+  --yellow: var(--cyan);
+}
+@media (max-width: 1060px) {
+  :root { --header: 112px; --gap: clamp(16px, 4vw, 40px) }
+}
