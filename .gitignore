@@ -1,0 +1,7 @@
+/.hallmark/
+/assets/wechat-qr.jpg
+/assets/junhao-public-qr.jpg
+.env
+.env.*
+Thumbs.db
+.DS_Store
